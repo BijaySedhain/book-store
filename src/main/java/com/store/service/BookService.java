@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @Slf4j
@@ -25,5 +26,13 @@ public class BookService {
             throw new BookNotFoundException("No books found");
         }
         return books;
+    }
+
+    public Book getBookById(UUID id) {
+        return bookRepository.findById(id)
+                .orElseThrow(() -> {
+                    log.error("Book with ID {} not found at {}", id, System.currentTimeMillis());
+                    return new BookNotFoundException("Book not found with ID: " + id);
+                });
     }
 }
